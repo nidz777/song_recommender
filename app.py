@@ -14,20 +14,20 @@ acousticness=st.slider("ORGANIC OR ELECTRIC MUSIC?",0.0,1.0,0.5)
 tempo=st.slider("SLOW RHYTHM OR FAST RHYTHM?",0.0,1.0,0.5)
 genre=st.selectbox("SELECT THE GENRE",song_data['track_genre'].unique())
 
-
-b = np.array([danceability,energy,valence,loudness,speechiness,acousticness,tempo])
-similarity_score=similarity(b)
-
-similarity_score=dict(sorted(similarity_score.items(),key=lambda item:item[1],reverse=True))
-key=list(similarity_score.keys())
-reccomend=[]
-for row in key:
-    reccomend.append(song_data.iloc[row])
-filtered_reccomend=[]
-for i in reccomend:
-    if i['track_genre']==genre:
-        filtered_reccomend.append(i)
-    if len(filtered_reccomend)==10:
-        break
-st.subheader("HERE YOU GO!")
-st.dataframe(filtered_reccomend)
+if st.button("SUBMIT"):
+    b = np.array([danceability,energy,valence,loudness,speechiness,acousticness,tempo])
+    similarity_score=similarity(b)
+    
+    similarity_score=dict(sorted(similarity_score.items(),key=lambda item:item[1],reverse=True))
+    key=list(similarity_score.keys())
+    reccomend=[]
+    for row in key:
+        reccomend.append(song_data.iloc[row])
+    filtered_reccomend=[]
+    for i in reccomend:
+        if i['track_genre']==genre:
+            filtered_reccomend.append(i)
+        if len(filtered_reccomend)==10:
+            break
+    st.subheader("HERE YOU GO!")
+    st.dataframe(filtered_reccomend)
