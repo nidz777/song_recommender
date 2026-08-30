@@ -1,4 +1,4 @@
-filepath="C:/Users/Remia Sawant/Desktop/NIDHI PROJECTS/spotify-tracks-dataset-detailed.csv"
+filepath='spotify-tracks-dataset-detailed.csv'
 import pandas as pd
 data=pd.read_csv(filepath)
 
